@@ -1931,6 +1931,8 @@ class IPAddressToInterface(BaseModel):
     is_metadata_associable_model = False
 
     class Meta:
+        # Order on local FK columns (no joins) so that limit/offset pagination is deterministic.
+        ordering = ["ip_address_id", "interface_id", "vm_interface_id"]
         unique_together = [
             ["ip_address", "interface"],
             ["ip_address", "vm_interface"],
