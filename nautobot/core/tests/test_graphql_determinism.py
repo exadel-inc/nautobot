@@ -122,6 +122,10 @@ def _create_ip_assignment_data(test_case_cls):
 class SotAggGraphQLDeterminismTest(TestCase):
     """A `sot_agg`-style query must return complete, identical results on every execution."""
 
+    devices = ()
+    interfaces = ()
+    tagged_interfaces = {}
+
     @classmethod
     def setUpTestData(cls):
         _create_ip_assignment_data(cls)
@@ -204,6 +208,10 @@ class IPAddressToInterfaceOrderingTest(APITestCase):
     stable order even without ORDER BY, so they would likely pass without `Meta.ordering`; `test_default_ordering`
     is what guards the ordering itself, and the GraphQL test also ties the page sequence to that ordering.
     """
+
+    devices = ()
+    interfaces = ()
+    tagged_interfaces = {}
 
     @classmethod
     def setUpTestData(cls):
